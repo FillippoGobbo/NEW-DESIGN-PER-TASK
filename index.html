@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Hub — UX/UI Audit & Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.469.0/font/lucide.css" />
+  <style>
+    :root {
+      /* NEW design system — Task Hub Refresh
+         Principle: 1 brand color (deep green), 1 functional accent (coral, used SPARINGLY),
+         neutrals carry 90% of the UI. No emoji as iconography. */
+      --ink-900: #0F1A14;       /* primary text, deepest */
+      --ink-700: #2A3A30;       /* brand green (was #1A3A2A — slightly warmer) */
+      --ink-500: #5C6B62;       /* secondary text */
+      --ink-400: #8A958E;       /* tertiary, icons */
+      --ink-300: #C5CDC8;       /* dividers strong */
+      --ink-200: #E4E8E5;       /* dividers */
+      --ink-100: #F1F3F0;       /* surface alt */
+      --ink-50:  #F8F9F7;       /* canvas */
+      --paper:   #FFFFFF;
+
+      --accent: #E05C3A;        /* coral — only for primary CTAs and "active" focus */
+      --accent-soft: #FBE8E1;
+      --success: #2D6A4F;
+      --success-soft: #E5F0EA;
+      --warning: #B8860B;
+      --warning-soft: #F8F0DC;
+
+      --radius-sm: 8px;
+      --radius:    12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --shadow-sm: 0 1px 2px rgba(15,26,20,0.04), 0 1px 1px rgba(15,26,20,0.03);
+      --shadow:    0 4px 12px rgba(15,26,20,0.06), 0 1px 3px rgba(15,26,20,0.04);
+      --shadow-lg: 0 12px 32px rgba(15,26,20,0.10), 0 2px 6px rgba(15,26,20,0.05);
+
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-display: 'Fraunces', Georgia, serif;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: #EEF0EC;
+      color: var(--ink-900);
+      min-height: 100vh;
+    }
+
+    /* === Canvas chrome / header === */
+    .doc-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--ink-200);
+      padding: 28px 48px 24px;
+    }
+    .doc-eyebrow {
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-500); font-weight: 700;
+    }
+    .doc-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 6px 0 8px;
+      color: var(--ink-900);
+    }
+    .doc-sub {
+      font-size: 15px; color: var(--ink-500); max-width: 720px; line-height: 1.5;
+      margin: 0;
+    }
+    .doc-meta {
+      display: flex; gap: 24px; margin-top: 18px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-500);
+    }
+    .doc-meta b { color: var(--ink-900); font-weight: 700; }
+
+    /* === Section frames === */
+    .section-band {
+      padding: 48px;
+    }
+    .section-band.alt { background: var(--ink-50); }
+    .section-band.dark {
+      background: var(--ink-700);
+      color: var(--paper);
+    }
+    .section-band.dark .doc-eyebrow { color: rgba(255,255,255,0.55); }
+    .section-band.dark .doc-title { color: var(--paper); }
+    .section-band.dark .doc-sub { color: rgba(255,255,255,0.7); }
+
+    /* === Audit cards === */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 1200px;
+      margin: 32px 0 0;
+    }
+    .audit-card {
+      background: var(--paper);
+      border: 1px solid var(--ink-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .audit-card .severity {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: fit-content;
+      padding: 4px 8px; border-radius: 999px;
+    }
+    .severity.high { background: var(--accent-soft); color: var(--accent); }
+    .severity.med  { background: var(--warning-soft); color: var(--warning); }
+    .severity.low  { background: var(--success-soft); color: var(--success); }
+    .severity.win  { background: var(--ink-100); color: var(--ink-700); }
+    .audit-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .audit-card .where {
+      font-size: 11px; color: var(--ink-400);
+      font-weight: 600; letter-spacing: 0.04em;
+    }
+    .audit-card p {
+      font-size: 13px; line-height: 1.55; color: var(--ink-500);
+      margin: 0;
+    }
+    .audit-card .fix {
+      border-top: 1px dashed var(--ink-200);
+      padding-top: 10px;
+      font-size: 13px; line-height: 1.55; color: var(--ink-700);
+    }
+    .audit-card .fix strong { color: var(--accent); font-weight: 700; }
+
+    /* === Design system swatches === */
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1200px;
+      margin: 32px 0 0;
+    }
+    .ds-card {
+      background: var(--paper);
+      border: 1px solid var(--ink-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .ds-card h4 {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink-500);
+      margin: 0 0 12px;
+    }
+    .swatch-row { display: flex; flex-direction: column; gap: 8px; }
+    .swatch {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px;
+    }
+    .swatch .chip {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--ink-200);
+      flex-shrink: 0;
+    }
+    .swatch .label { font-weight: 600; color: var(--ink-900); }
+    .swatch .hex { color: var(--ink-400); margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+    .type-row { display: flex; flex-direction: column; gap: 14px; }
+    .type-row .sample-display { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
+    .type-row .sample-h2 { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+    .type-row .sample-body { font-family: var(--font-sans); font-weight: 500; font-size: 14px; }
+    .type-row .sample-caption { font-family: var(--font-sans); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-500); }
+    .type-meta { font-size: 10px; color: var(--ink-400); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+
+    /* === Comparison strip === */
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 32px 0 0;
+    }
+    .compare-side {
+      background: var(--paper);
+      border: 1px solid var(--ink-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .compare-side.before { background: var(--ink-50); }
+    .compare-side h5 {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin: 0 0 6px;
+    }
+    .compare-side.before h5 { color: var(--ink-500); }
+    .compare-side.after  h5 { color: var(--accent); }
+    .compare-side ul { padding-left: 16px; margin: 8px 0 0; }
+    .compare-side li { font-size: 13px; line-height: 1.55; color: var(--ink-700); margin-bottom: 4px; }
+
+    /* === Make canvas component blend === */
+    dc-canvas { background: #EEF0EC !important; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="doc-eyebrow">UX / UI Audit · Task Hub</div>
+    <h1 class="doc-title">Più leggero. Più chiaro. Più convertente.</h1>
+    <p class="doc-sub">
+      Audit completo dell'app mobile + refresh visivo del design system + 10 mockup
+      pronti da pushare su codice. Stesso DNA (verde scuro, Fraunces + Jakarta), gerarchia
+      ricostruita, palette ridotta, micro-conversioni rimesse al centro.
+    </p>
+    <div class="doc-meta">
+      <span><b>Focus</b> — Mobile · Premium upgrade · Retention</span>
+      <span><b>Ispirazione</b> — Indeed (clarity) + Airbnb (trust)</span>
+      <span><b>Output</b> — 10 schermate hi-fi · annotazioni dev-ready</span>
+    </div>
+  </div>
+
+  <!-- AUDIT SECTION -->
+  <section class="section-band">
+    <div class="doc-eyebrow">01 · Audit</div>
+    <h2 style="font-family:var(--font-display);font-weight:700;font-size:28px;margin:6px 0 8px;letter-spacing:-0.015em;">
+      Cosa frena oggi conversione e retention
+    </h2>
+    <p class="doc-sub">
+      Estratto leggendo il codice live (HomePage, PlansPage, Layout, Profile, Card, Badges).
+      Priorità in base all'impatto su upgrade Premium e retention.
+    </p>
+
+    <div class="audit-grid">
+
+      <div class="audit-card">
+        <span class="severity high"><i class="lucide lucide-zap"></i> Impatto alto</span>
+        <h3>Troppo colore, gerarchia piatta</h3>
+        <span class="where">Layout · HomeTaskCard · UserBadges · PlansPage</span>
+        <p>
+          Convivono 5 famiglie cromatiche (verde scuro, coral, amber, gold, blue) usate
+          tutte assieme nella stessa schermata. Le card hanno fino a 4 badge colorati
+          (categoria, urgenza, status, prezzo) prima ancora del titolo. L'occhio non sa
+          dove guardare e tutto sembra ugualmente urgente.
+        </p>
+        <div class="fix"><strong>Fix →</strong> 1 colore brand (verde) + 1 accent (coral) usato solo per CTA primaria. Categoria e prezzo come unico segnale informativo nella card; urgenza solo se "Alta", come riga di colore sottile a sinistra.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity high"><i class="lucide lucide-zap"></i> Impatto alto</span>
+        <h3>Emoji come iconografia</h3>
+        <span class="where">BottomNav · Card footer · Badges (🥇🥈🥉) · CTAs (🎉🔒📊)</span>
+        <p>
+          Le emoji rendono il prodotto "giocoso" ma rompono la coerenza, perdono leggibilità
+          a piccoli formati e segnalano gergo "lovable starter". Su un prodotto di lavoro
+          reale (Indeed-like) abbassano la percezione di affidabilità.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Lucide icons (già installato) ovunque: Home, FileText, Plus, MessageCircle, User. Badge medaglia sostituiti da chip "Verified · 4.8★ (24)".</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity high"><i class="lucide lucide-zap"></i> Impatto alto</span>
+        <h3>PlansPage troppo "pitch", poca chiarezza</h3>
+        <span class="where">PlansPage</span>
+        <p>
+          Hero "Smetti di sparire nella folla" + 3 piani su una sola pagina + tabella di
+          confronto + 3 review + 4 FAQ + sticky CTA = sovraccarico decisionale. L'utente
+          free vede 3 prezzi insieme ma non capisce <em>quando</em> serve davvero pagare.
+          Tipico drop-off prima della prova gratuita.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Paywall contestuale (mostrato quando il free finisce le 2 candidature) + pagina piani con 1 piano consigliato in primo piano e Pro accessibile via "Vedi anche Pro". CTA singola: "Inizia 7 giorni gratis" — niente prezzo prima del trial.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity med"><i class="lucide lucide-circle-alert"></i> Impatto medio</span>
+        <h3>Hero con "marketing copy" fuori contesto</h3>
+        <span class="where">HomePage hero · PlansPage hero</span>
+        <p>
+          La home accoglie utenti loggati con un hero verde scuro pieno di blob e claim
+          "Trova il tuo prossimo incarico". Per chi ha già un account, è schermata sprecata:
+          serve a rassicurare un visitatore, non a far candidare un utente attivo.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Hero compatto con saluto + barra ricerca singola sticky. Spazio guadagnato → 2-3 task feature in più above the fold (più candidature = più conversione).</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity med"><i class="lucide lucide-circle-alert"></i> Impatto medio</span>
+        <h3>Bottom nav a 5 voci con "Pubblica" centrale</h3>
+        <span class="where">Layout</span>
+        <p>
+          La voce centrale è "Pubblica" ma non è enfatizzata visivamente — è solo un "+"
+          come le altre. Il pattern Airbnb/Indeed mette le funzioni di ricerca e
+          candidature al centro perché sono il loop quotidiano; "Pubblica" è azione
+          rara per molti utenti.
+        </p>
+        <div class="fix"><strong>Fix →</strong> 4 voci (Scopri · Candidature · Messaggi · Profilo) + FAB "Pubblica" galleggiante visibile solo nella sezione che lo richiede. Riduce attrito di lettura e fa risaltare l'azione quando è rilevante.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity med"><i class="lucide lucide-circle-alert"></i> Impatto medio</span>
+        <h3>Filtri come chips orizzontali infinite</h3>
+        <span class="where">HomePage filter bar</span>
+        <p>
+          Distanza, 6 categorie, "Filtri", "Ordina" — tutto su una riga scrollabile sotto
+          un hero già pesante. Il count "3 filtri attivi" non c'è in cima all'elenco, e
+          azzerarli richiede di aprire il dialog. Frizione che riduce l'esplorazione.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Una sola pillola "Filtra" + chip "Vicino a me" come default smart. Filtri attivi come chip rimovibili sopra la lista, con una "X" per pulizia rapida.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity med"><i class="lucide lucide-circle-alert"></i> Impatto medio</span>
+        <h3>Manca il "trust frame" visibile</h3>
+        <span class="where">HomeTaskCard · TaskDetailContent · ProfilePage</span>
+        <p>
+          La rassicurazione (verifica identità, recensioni medie del cliente, % tasker che
+          rispondono entro 24h) è quello che convince a candidarsi e a tornare. Oggi i
+          badge ci sono ma sono sparsi e usano emoji-medaglia che non parlano da soli.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Trust frame standardizzato: "<i class="lucide lucide-shield-check"></i> Verificato · 4.8★ (24) · Risponde in 2h". Stesso pattern in card, dettaglio task e profilo. Diventa il linguaggio del prodotto.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity low"><i class="lucide lucide-circle-check"></i> Polish</span>
+        <h3>Titoli in Fraunces black ovunque</h3>
+        <span class="where">Tutto il prodotto</span>
+        <p>
+          Fraunces 900 è bellissimo ma usato a 17px nelle card mobile diventa rumoroso:
+          la serif a piccolo formato compete coi metadati del task.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Fraunces 700 a 17-22px solo sui titoli di task, hero e sezioni. Body e UI tutto in Jakarta. La serif diventa segnale ("siamo qui") invece di rumore.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity win"><i class="lucide lucide-sparkles"></i> Win opportunity</span>
+        <h3>Nessun loop di retention</h3>
+        <span class="where">Manca</span>
+        <p>
+          Oggi non c'è motivo per riaprire l'app se non hai candidature attive. Non ci
+          sono notifiche di nuovi lavori vicini, niente "tasker simili a te" per i clienti,
+          niente streak/momentum.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Sezione "Per te" in home (lavori che matchano interessi+città), notifica push "3 nuovi lavori in zona" giornaliera, banner "Il tuo profilo è visto X volte questa settimana" — tutti ganci che innescano apertura senza spam.</div>
+      </div>
+
+      <div class="audit-card">
+        <span class="severity win"><i class="lucide lucide-sparkles"></i> Win opportunity</span>
+        <h3>Premium senza prova del valore</h3>
+        <span class="where">PlansPage · TaskDetailContent</span>
+        <p>
+          La promessa "in cima alla lista" è raccontata a parole. L'utente free non vede
+          mai cosa significa essere primo in lista — quindi non ha urgenza di pagare.
+        </p>
+        <div class="fix"><strong>Fix →</strong> Quando il free apre la sua candidatura, mostra "Sei in posizione #7 su 12 candidati. I Premium sono visti il 4× di più" con anteprima visiva di come appare la lista al cliente. Rende il valore concreto, scatena upgrade.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DESIGN SYSTEM -->
+  <section class="section-band alt">
+    <div class="doc-eyebrow">02 · Design system refresh</div>
+    <h2 style="font-family:var(--font-display);font-weight:700;font-size:28px;margin:6px 0 8px;letter-spacing:-0.015em;">
+      Stesso DNA, meno rumore
+    </h2>
+    <p class="doc-sub">
+      Variabili CSS già nel codice (<code>--primary</code>, <code>--accent</code>, ecc.) → serve solo
+      ridurre la scala e dare un ruolo a ciascun colore.
+    </p>
+
+    <div class="ds-grid">
+
+      <div class="ds-card">
+        <h4>Brand</h4>
+        <div class="swatch-row">
+          <div class="swatch"><span class="chip" style="background:#0F1A14"></span><span class="label">Ink 900</span><span class="hex">#0F1A14</span></div>
+          <div class="swatch"><span class="chip" style="background:#2A3A30"></span><span class="label">Brand green</span><span class="hex">#2A3A30</span></div>
+          <div class="swatch"><span class="chip" style="background:#E05C3A"></span><span class="label">Accent (CTA)</span><span class="hex">#E05C3A</span></div>
+          <div class="swatch"><span class="chip" style="background:#FBE8E1"></span><span class="label">Accent soft</span><span class="hex">#FBE8E1</span></div>
+        </div>
+        <p style="font-size:11px;color:var(--ink-400);margin:12px 0 0;line-height:1.5;">
+          Usa l'accent <em>solo</em> per CTA primaria, badge "active", count notifiche.
+          Mai per warning, urgency, errori.
+        </p>
+      </div>
+
+      <div class="ds-card">
+        <h4>Neutrals</h4>
+        <div class="swatch-row">
+          <div class="swatch"><span class="chip" style="background:#FFFFFF"></span><span class="label">Paper</span><span class="hex">#FFFFFF</span></div>
+          <div class="swatch"><span class="chip" style="background:#F8F9F7"></span><span class="label">Canvas</span><span class="hex">#F8F9F7</span></div>
+          <div class="swatch"><span class="chip" style="background:#F1F3F0"></span><span class="label">Surface alt</span><span class="hex">#F1F3F0</span></div>
+          <div class="swatch"><span class="chip" style="background:#E4E8E5"></span><span class="label">Divider</span><span class="hex">#E4E8E5</span></div>
+          <div class="swatch"><span class="chip" style="background:#5C6B62"></span><span class="label">Text muted</span><span class="hex">#5C6B62</span></div>
+        </div>
+        <p style="font-size:11px;color:var(--ink-400);margin:12px 0 0;line-height:1.5;">
+          90% del prodotto vive qui. Differenza tra un'app "leggera" e una "pesante" è
+          quanto sa stare in scala di grigi.
+        </p>
+      </div>
+
+      <div class="ds-card">
+        <h4>Functional</h4>
+        <div class="swatch-row">
+          <div class="swatch"><span class="chip" style="background:#2D6A4F"></span><span class="label">Success</span><span class="hex">#2D6A4F</span></div>
+          <div class="swatch"><span class="chip" style="background:#E5F0EA"></span><span class="label">Success soft</span><span class="hex">#E5F0EA</span></div>
+          <div class="swatch"><span class="chip" style="background:#B8860B"></span><span class="label">Warning</span><span class="hex">#B8860B</span></div>
+          <div class="swatch"><span class="chip" style="background:#F8F0DC"></span><span class="label">Warning soft</span><span class="hex">#F8F0DC</span></div>
+        </div>
+        <p style="font-size:11px;color:var(--ink-400);margin:12px 0 0;line-height:1.5;">
+          Solo per stati. Niente più "amber" e "gold" mescolati.
+          Pro plan riusa <em>warning</em>, non un nuovo "gold".
+        </p>
+      </div>
+
+      <div class="ds-card">
+        <h4>Typography</h4>
+        <div class="type-row">
+          <div>
+            <div class="sample-display">Trova lavori</div>
+            <div class="type-meta">Fraunces 800 · 28-38px · headlines</div>
+          </div>
+          <div>
+            <div class="sample-h2">Lavori in zona</div>
+            <div class="type-meta">Fraunces 700 · 18-22px · titoli card</div>
+          </div>
+          <div>
+            <div class="sample-body">Pittore per soggiorno 35mq, weekend.</div>
+            <div class="type-meta">Jakarta 500 · 14-15px · body</div>
+          </div>
+          <div>
+            <div class="sample-caption">In zona · 2 km</div>
+            <div class="type-meta">Jakarta 700 · 11px · caption uppercase</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-side before">
+        <h5><i class="lucide lucide-x"></i> Prima</h5>
+        <h3 style="font-family:var(--font-display);margin:6px 0 12px;font-size:18px;">5 colori, emoji, badge ovunque</h3>
+        <ul>
+          <li>Verde + coral + amber + gold + blue tutti insieme</li>
+          <li>Emoji 🏠📋＋💬👤 nella nav, 🥇🥈🥉 nei badge, ⏰📍🎉 nelle card</li>
+          <li>Card task con 4 badge colorati prima del titolo</li>
+          <li>Hero verde scuro 280px alto su ogni schermata principale</li>
+          <li>Fraunces 900 anche in body 13px</li>
+        </ul>
+      </div>
+      <div class="compare-side after">
+        <h5><i class="lucide lucide-check"></i> Dopo</h5>
+        <h3 style="font-family:var(--font-display);margin:6px 0 12px;font-size:18px;">2 colori brand, icone vere, gerarchia</h3>
+        <ul>
+          <li>Verde brand + coral solo per CTA + neutrali per il resto</li>
+          <li>Lucide icons coerenti, 1.5px stroke, 20px size</li>
+          <li>Card: titolo + 1 chip categoria + 1 chip prezzo + meta in muted</li>
+          <li>Hero ridotto a 120px, sticky search bar, più task above the fold</li>
+          <li>Fraunces 700 solo titoli, Jakarta 500 per tutto il resto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKUP CANVAS -->
+  <section class="section-band">
+    <div class="doc-eyebrow">03 · Mockup mobile · 10 schermate</div>
+    <h2 style="font-family:var(--font-display);font-weight:700;font-size:28px;margin:6px 0 8px;letter-spacing:-0.015em;">
+      Pronti da pushare in codice
+    </h2>
+    <p class="doc-sub">
+      Trascina per esplorare. Click su una schermata per ingrandire. Annotazioni
+      dev-ready accanto a ogni mockup.
+    </p>
+  </section>
+
+  <!-- The design canvas mounts here -->
+  <div id="canvas-root"></div>
+
+  <!-- libs -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- starters -->
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+
+  <!-- screens -->
+  <script type="text/babel" src="screens/icons.jsx"></script>
+  <script type="text/babel" src="screens/primitives.jsx"></script>
+  <script type="text/babel" src="screens/screens-1.jsx"></script>
+  <script type="text/babel" src="screens/screens-2.jsx"></script>
+  <script type="text/babel" src="screens/screens-3.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
